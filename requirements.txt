@@ -1,6 +1,7 @@
+
 streamlit==1.28.1
 streamlit-webrtc==0.47.0
 mediapipe==0.10.18
-numpy==1.24.3
+numpy==2.0.2
 av
 
