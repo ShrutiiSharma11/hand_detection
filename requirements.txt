@@ -1,7 +1,7 @@
 streamlit==1.28.1
 streamlit-webrtc==0.47.0
 mediapipe==0.10.18
+opencv-python-headless==4.10.0.84
 numpy==1.24.3
 pyarrow==17.0.0
 av==18.1.1
-
