@@ -196,6 +196,23 @@ def landing_page():
         
         return camera_button
 
+def get_rtc_configuration():
+    """Build ICE servers: Google STUN always, plus TURN from st.secrets when configured"""
+    ice_servers = [{"urls": ["stun:stun.l.google.com:19302"]}]
+
+    try:
+        turn = st.secrets["turn"]
+        ice_servers.append({
+            "urls": list(turn["urls"]),
+            "username": turn["username"],
+            "credential": turn["credential"],
+        })
+    except Exception:
+        # No secrets locally: STUN alone is enough on localhost
+        pass
+
+    return {"iceServers": ice_servers}
+
 def tracking_page():
     """Display the hand tracking interface"""
     st.markdown("""
@@ -219,8 +236,8 @@ def tracking_page():
     st.markdown("### Real-Time Hand Detection")
     
     # WebRTC configuration
-    rtc_configuration = {"iceServers": [{"urls": ["stun:stun.l.google.com:19302"]}]}
-    
+    rtc_configuration = get_rtc_configuration()
+
     class VideoProcessor:
         def recv(self, frame):
             img = frame.to_ndarray(format="bgr24")
